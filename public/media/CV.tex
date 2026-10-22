@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+
+% ---------- Page setup ----------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{amssymb}      % for \square bullets
+\usepackage[hidelinks]{hyperref}
+\pagestyle{plain}         % page number at bottom center
+\setlength{\parindent}{0pt}
+
+% ---------- Helpers ----------
+% ALL-CAPS section heading
+\newcommand{\cvsection}[1]{\vspace{1.2em}{\large\bfseries\MakeUppercase{#1}}\par\vspace{0.4em}}
+% Bold subheading (e.g. "Books", "Journal Articles")
+\newcommand{\cvsub}[1]{\vspace{0.6em}{\bfseries #1}\par\vspace{0.2em}}
+
+% Dated rows: date column on the left, description on the right
+\newenvironment{dated}{
+\begin{tabular}{@{}p{1.15in}p{5.2in}@{}}}{
+\end{tabular}}
+
+% Square-bullet list (awards, grants, etc.)
+\newenvironment{cvbullets}
+{
+\begin{itemize}[label=\(\square\), leftmargin=1.5em, itemsep=2pt, topsep=2pt]}
+    {
+\end{itemize}}
+
+% Numbered list whose numbering continues across subheadings
+\newlist{cvnum}{enumerate}{1}
+\setlist[cvnum]{label=\arabic*., leftmargin=2.2em, itemsep=2pt, topsep=2pt}
+\newcounter{pubcount}
+\newenvironment{cvnumbered}
+{
+\begin{cvnum}[start=\numexpr\value{pubcount}+1\relax]}
+  {\setcounter{pubcount}{\value{cvnumi}}
+\end{cvnum}}
+
+\begin{document}
+
+% ---------- Header ----------
+\begin{center}
+  {\Large\bfseries CURRICULUM VITAE}\\[0.6em]
+\end{center}
+
+\begin{minipage}[t]{0.55\textwidth}
+  \large\bfseries Hugo Hu \\
+  Department of Computer Science\\
+  Stony Brook University\\
+  Stony Brook, NY 11794
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\textwidth}\raggedleft
+  \today\\
+  \href{mailto:you@stonybrook.edu}{you@stonybrook.edu}\\
+  \url{https://your.website}
+\end{minipage}
+
+% ---------- Sections ----------
+\cvsection{Research Interests}
+A short paragraph describing your interests, e.g.\ programming languages,
+algorithms, and systems.
+
+\cvsection{Education}
+\begin{dated}
+  08/25 -- present & \textbf{Stony Brook University} \hfill GPA x.xx \\
+  & \(\bullet\) B.S., Computer Science (Honors), expected May 2029 \\[0.3em]
+  09/21 -- 06/25   & \textbf{Your High School} \\
+\end{dated}
+
+\cvsection{Research and Work Experience}
+\begin{dated}
+  06/26 -- 08/26  & Research Assistant, Some Lab, Stony Brook University \\
+  09/25 -- present & Teaching Assistant, CSE 101, Stony Brook University \\
+\end{dated}
+
+\cvsection{Awards and Honors}
+\begin{cvbullets}
+\item Dean's List, College of Engineering and Applied Sciences, Fall 2025.
+\item Some Scholarship, Stony Brook University, 2025.
+\end{cvbullets}
+
+\cvsection{Publications}
+\cvsub{Journal Articles}
+\begin{cvnumbered}
+\item A. Author and \textbf{Y. Name}. Title of the paper.
+  \emph{Journal Name}, 1(2):3--4, 2026.
+\end{cvnumbered}
+
+\cvsub{Conference Publications}
+\begin{cvnumbered}
+\item \textbf{Y. Name} and B. Author. Another paper title. In
+  \emph{Proceedings of
+  Some Conference}, pages 1--10, City, State, Month 2026.
+\end{cvnumbered}
+
+\cvsection{Software Systems}
+\begin{cvbullets}
+\item \textbf{ProjectName}---One-line description. 2025--present.
+  \url{https://github.com/you/project}
+\end{cvbullets}
+
+\cvsection{University Activities}
+\begin{cvbullets}
+\item Member, Honors College, Stony Brook University, 2025--present.
+\end{cvbullets}
+
+\cvsection{Courses}
+\begin{cvnum}   % plain cvnum restarts numbering at 1
+\item CSE 214: Data Structures, Stony Brook U., Fall 2025.
+\end{cvnum}
+
+\end{document}

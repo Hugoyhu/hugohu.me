@@ -11,17 +11,17 @@
 
 \usepackage{geometry}
 \geometry{
-letterpaper,
-top=.5in,
-bottom=.65in,
-left=.7in,
-right=.7in,
+  letterpaper,
+  top=.5in,
+  bottom=.5in,
+  left=.7in,
+  right=.7in,
 }
 
 \setcounter{secnumdepth}{0} % remove section numbering
 \pdfgentounicode=1 % make ATS friendly
 
-% \usepackage[dvipsnames, svgnames, x11names]{xcolor} 
+% \usepackage[dvipsnames, svgnames, x11names]{xcolor}
 \usepackage[dvipsnames]{xcolor} % xcolor.pdf Sec.4 Colors by Name
 \colorlet{icnclr}{black}
 % \colorlet [⟨type⟩]{⟨name⟩}[⟨num model⟩]{⟨color ⟩}
@@ -29,8 +29,8 @@ right=.7in,
 
 \usepackage{enumitem}
 \setlist[itemize]{
-    noitemsep,
-    left=0pt..1.5em
+  noitemsep,
+  left=0pt..1.5em
 }
 \setlist[description]{itemsep=0pt}
 \setlist[enumerate]{align=left}
@@ -41,69 +41,72 @@ right=.7in,
 \titlespacing{\section}{0pt}{*1.5}{*2.5}
 \titlespacing{\subsection}{0pt}{*-.2}{*.35}
 \titlespacing{\subsubsection}{0pt}{*-.8}{*0}
-% \titleformat{<command>}[<shape>]{<format>}{<label>}{<sec>}{<before-code>}[<after-code>]  
+% \titleformat{<command>}[<shape>]{<format>}{<label>}{<sec>}{<before-code>}[<after-code>]
 \titleformat{\section}{\color{black}\large\fontseries{black}\selectfont\uppercase}{}{}{\ruleafter}[\global\RemVStrue]
 \titleformat{\subsection}{\large\fontseries{bold}\selectfont}{}{}{\rvs}
 \titleformat{\subsubsection}{\large\fontseries{medium}\selectfont}{}{}{}
 
-\usepackage{xhfill} 
-\newcommand\ruleafter[1]{#1~\xrfill[.5ex]{1pt}[gray]} % add rule after title in .5 x-height 
+\usepackage{xhfill}
+\newcommand\ruleafter[1]{#1~\xrfill[.5ex]{1pt}[gray]} % add rule
+% after title in .5 x-height
 
 \newif\ifRemVS % remove vspace between \section & \subsection
 \newcommand{\rvs}{
-    \ifRemVS
-        \vspace{-1.5ex}
-    \fi
-    \global\RemVSfalse
+  \ifRemVS
+  \vspace{-1.5ex}
+  \fi
+  \global\RemVSfalse
 }
-
 
 \usepackage{fontawesome5}
 
 \usepackage[bookmarks=false]{hyperref} % [imp!]
 \hypersetup{ % https://en.wikibooks.org/wiki/LaTeX/Hyperlinks
-    colorlinks=false,
-    urlcolor=Black,
-    pdftitle={Hugo Hu Resume},
-    pdfborder={0 0 0},
+  colorlinks=false,
+  urlcolor=Black,
+  pdftitle={Hugo Hu Resume},
+  pdfborder={0 0 0},
 }
 
 \usepackage[page]{totalcount}
 \usepackage{fancyhdr}
 \pagestyle{fancy}
-\renewcommand{\headrulewidth}{0pt}	
-\fancyhf{}							
+\renewcommand{\headrulewidth}{0pt}
+\fancyhf{}
 % \cfoot{\color{darkgray} Rover R\'esum\'e -- Page \thepage{} of \totalpages}
-
 
 \begin{document}
 
 %== HEADER ==%
 \begin{center}
-    {\fontsize{18}{18}\selectfont\interthin HUGO \interheavy HU} \\ \bigskip
-    New York, NY $|$
-    % {\color{icnclr}\faEnvelope[regular]} 
-    \href{mailto:hugo@hugohu.me}{hugo@hugohu.me} $|$ 
-    % {\color{icnclr}\faGithub} 
-    \href{https://github.com/Hugoyhu}{github.com/hugoyhu} $|$
-    % {\color{icnclr}\faLinkedinIn} 
-    \href{https://www.linkedin.com/in/hugoyhu}{linkedin.com/in/hugoyhu} $|$
-    % {\color{icnclr}\faPhone[regular]} 
-    (646) 477-8119
+  {\fontsize{18}{18}\selectfont\interthin HUGO \interheavy HU} \\ \bigskip
+  New York, NY \(|\)
+  % {\color{icnclr}\faEnvelope[regular]}
+  \href{mailto:hugo@hugohu.me}{hugo@hugohu.me} \(|\)
+  % {\color{icnclr}\faGithub}
+  \href{https://github.com/Hugoyhu}{github.com/hugoyhu} \(|\)
+  % {\color{icnclr}\faLinkedinIn}
+  \href{https://www.linkedin.com/in/hugoyhu}{linkedin.com/in/hugoyhu} \(|\)
+  % {\color{icnclr}\faPhone[regular]}
+  (646) 477-8119
 \end{center}
 
 \section{Education}
 %==============
 \subsection{Stony Brook University \hfill Stony Brook, NY}
 \begin{itemize}
-    \item B.S. Computer Science, Sophomore Standing \hfill \textit{Expected May 2030}
-    \item Honors College, Honors in Computer Science Program
+  \item B.S. Computer Science, Sophomore Standing \hfill
+    \textit{Expected May 2030}
+  \item Honors College, Honors in Computer Science Program
 \end{itemize}
 \subsection{Stuyvesant High School \hfill New York, NY}
 \begin{itemize}
-    \item Excellence in Mathematics Award, AIME Qualifier (3x), CEMC Euclid/Fermat School Winner \hfill \textit{June 2026}
-    % \item Clubs: Stuyvesant Math Team, Mu Alpha Theta Mathematics Honor Society, Spectator / Indicator Photos
-    \item Relevant Coursework: Linear Algebra, AP Calculus BC, Cybersecurity, AP Physics C \hfill GPA: \textit{97.64/100}
+  \item Excellence in Mathematics Award, AIME Qualifier (3x), CEMC
+    Euclid/Fermat School Winner \hfill \textit{June 2026}
+    % \item Clubs: Stuyvesant Math Team, Mu Alpha Theta Mathematics
+    % Honor Society, Spectator / Indicator Photos
+  \item Relevant Coursework: Linear Algebra, AP Calculus BC,
+    Cybersecurity, AP Physics C \hfill GPA: \textit{97.64/100}
 \end{itemize}
 
 \section{Technical Skills}
@@ -111,11 +114,13 @@ right=.7in,
 \vspace{-0.6\baselineskip}
 \paragraph{Languages:} Python, Java, C\#, C, SQL, MATLAB\\
 \vspace{-2.1\baselineskip}
-\paragraph{Tools:} Git, MongoDB, Supabase / PostgreSQL, KiCAD, LaTeX, HTML/CSS\\
+\paragraph{Tools:} Git, Docker, MongoDB, Supabase / PostgreSQL,
+KiCAD, LaTeX, HTML/CSS\\
 \vspace{-2.1\baselineskip}
 \paragraph{Frameworks:} Next.js, React.js, Express.js, Node.js\\
 \vspace{-2.1\baselineskip}
-\paragraph{AI/Development:} Agentic AI, LLM APIs, Tool Calling, Structured Outputs\\
+\paragraph{AI/Development:} Agentic AI, LLM APIs, Tool Calling,
+Structured Outputs\\
 \vspace{-1\baselineskip}
 
 % \section{Awards \& Honors}
@@ -132,59 +137,99 @@ right=.7in,
 \subsection{Stony Brook Campus Residences \hfill Stony Brook, NY}
 \subsubsection{IT and Programming Intern \hfill September 2026 - Present}
 \begin{itemize}
-    \item Migrate legacy asset-tracking applications into unified React/Express.js web interface, consolidating resupply and service workflows; develop a Google Sheets synchronization pipeline 
-    % \item Diagnose and resolve hardware, software, and networking issues through on-site and remote support
+  \item Migrate legacy asset-tracking applications into unified
+    React/Express.js web interface, consolidating resupply and
+    service workflows; develop a Google Sheets synchronization pipeline
+  \item Write REST API routes serving printer location and status
+    from MongoDB, implementing cache schemas
+  \item Work in Scrum sprints on a Jira-tracked dev team, completing
+    tickets from planning through deployment
+    % \item Diagnose and resolve hardware, software, and networking
+    % issues through on-site and remote support
 \end{itemize}
 
 \subsection{Hack Club \hfill Shelburne, VT and Remote}
-\subsubsection{Hardware Engineering Intern \hfill May 2022 - March 2024}
+\subsubsection{Hardware Engineering and Logistics Intern \hfill July
+2021 - March 2024}
 \begin{itemize}
-    \item Led design and fabrication of production PCBs for Blot (2D CNC drawing machine) and Sprig (handheld gaming console), overseeing process from prototype to fab; Sprig reached a 600+ unit production run
-    \item Published open-source reference designs adopted by the maker community (NTAG NFC Tag, USB-C Hub)
-    \item Mentored dozens of high schoolers with design review and expertise through first-time PCB design
+  \item Led design and fabrication of production PCBs for Blot (2D
+    CNC drawing machine) and Sprig (handheld gaming console),
+    overseeing process from prototype to fab; Sprig reached a 600+
+    unit production run
+  \item Published open-source reference designs adopted by the maker
+    community (NTAG NFC Tag, USB-C Hub)
+  \item Mentored dozens of high schoolers with design review and
+    expertise through first-time PCB design
+  \item Built a mailing address database using USPS Intelligent Mail
+    Barcode, enabling no-cost trackable postage
+  \item Reduced domestic shipping costs by up to 60\% and
+    international costs by up to 80\%
 \end{itemize}
-\subsubsection{Logistics and Operations Intern \hfill July 2021 - August 2023}
-\begin{itemize}
-    \item Built a mailing address database using USPS Intelligent Mail Barcode, enabling no-cost trackable postage
-    % \item Integrated Shippo API into a Slack shipping agent to automate postage label purchase and generation
-    \item Reduced domestic shipping costs by up to 60\% and international costs by up to 80\% %, including devising alternate routing through regional trade disruptions%
-    % \item Planned and managed on-the-ground logistics with organizers and sourced affordable and high-quality merchandise for in-person hackathons in San Francisco (approx.\ 150 attendees), Vermont, and New York
-\end{itemize}
+% \subsubsection{Logistics and Operations Intern \hfill July 2021 - August 2023}
+% \begin{itemize}
+%   \item Built a mailing address database using USPS Intelligent Mail
+%     Barcode, enabling no-cost trackable postage
+%     % \item Integrated Shippo API into a Slack shipping agent to
+%     % automate postage label purchase and generation
+%   \item Reduced domestic shipping costs by up to 60\% and
+%     international costs by up to 80\% %, including devising alternate
+%     % routing through regional trade disruptions%
+%     % \item Planned and managed on-the-ground logistics with
+%     % organizers and sourced affordable and high-quality merchandise
+%     % for in-person hackathons in San Francisco (approx.\ 150
+%     % attendees), Vermont, and New York
+% \end{itemize}
 
 \section{Research Experience}
 %===================
 \subsection{Memorial Sloan Kettering Cancer Center \hfill New York, NY}
 \subsubsection{Medical Physics Student Intern \hfill May 2025 - November 2025}
 \begin{itemize}
-    \item Fine-tuned and validated a CNN-based deformable image registration (DIR) model for aligning cone-beam CT scans to planning CTs for lung cancer treatment monitoring, achieving validation DICE score over 0.75
-    \item Prototyped a multi-head attention DIR architecture, reaching parity with CNN and VoxelMorph baselines
-    \item Ran training and inference on HPC clusters and configured CUDA environments for training compatibility
-    \item Wrote MATLAB and Python code to preprocess and validate training datasets
+  \item Fine-tuned and validated a CNN-based deformable image
+    registration (DIR) model for aligning cone-beam CT scans to
+    planning CTs for lung cancer treatment monitoring, achieving
+    validation DICE score over 0.75
+  \item Prototyped a multi-head attention DIR architecture, reaching
+    parity with CNN and VoxelMorph baselines
+  \item Ran training and inference on HPC clusters and configured
+    CUDA environments for training compatibility
+  \item Wrote MATLAB and Python code to preprocess and validate
+    training datasets
 \end{itemize}
 \subsubsection{Medical Physics Summer Intern \hfill July 2024 - August 2024}
 \begin{itemize}
-    \item Wrote C\#, Python preprocessing code for head/neck cancer segmentation training for treatment tracking
-    \item Leveraged HPC clusters and IBM LSF (bsub) for job scheduling
+  \item Wrote C\#, Python preprocessing code for head/neck cancer
+    segmentation training for treatment tracking
+  \item Leveraged HPC clusters and IBM LSF (bsub) for job scheduling
 \end{itemize}
-
 
 \section{Projects}
 %=================
 
-\subsection{Component Inventory Manager {\normalfont $|$ Next.js, Claude API, Supabase} {\normalfont $|$ \href{https://github.com/Hugoyhu/hugohu.me}{\textit{GitHub}}} \hfill 2026}
+\subsection{Component Inventory Manager {\normalfont \(|\) Next.js,
+  Claude API, Supabase} {\normalfont \(|\)
+\href{https://github.com/Hugoyhu/hugohu.me}{\textit{GitHub}}} \hfill 2026}
 \begin{itemize}
-    \item Implemented a full-stack Next.js/Supabase system for electronic components with inline editing, flexible part search, and thermal-printable QR-coded asset labels
-    \item Built a Claude invoice import pipeline using structured outputs with human review before database writes
-    \item Designed a tool-using chat agent for natural-language search and batch labeling, with cost-aware routing
+  \item Implemented a full-stack Next.js/Supabase system for
+    electronic components with inline editing, flexible part search,
+    and thermal-printable QR-coded asset labels
+  \item Built a Claude invoice import pipeline using structured
+    outputs with human review before database writes
+  \item Designed a tool-using chat agent for natural-language search
+    and batch labeling, with cost-aware routing
 \end{itemize}
 
-\subsection{Personal Photography Portfolio {\normalfont $|$ Next.js, NextAuth, Cloudinary CDN} {\normalfont $|$ \href{https://github.com/Hugoyhu/hugohu.me}{\textit{GitHub}}} \hfill 2026}
+\subsection{Personal Photography Portfolio {\normalfont \(|\) Next.js,
+  NextAuth, Cloudinary CDN} {\normalfont \(|\)
+\href{https://github.com/Hugoyhu/hugohu.me}{\textit{GitHub}}} \hfill 2026}
 \begin{itemize}
-    \item Designed a performant Next.js photography site with Cloudinary CDN delivery, EXIF extraction, and category-based filtering, cutting image load times and simplifying browsing across collections
-    \item Built a secure authenticated admin dashboard (NextAuth, Bcrypt) backed by Supabase PostgreSQL, enabling non-technical content updates without redeploying the site
+  \item Designed a performant Next.js photography site with
+    Cloudinary CDN delivery, EXIF extraction, and category-based
+    filtering, cutting image load times and simplifying browsing
+    across collections
+  \item Built a secure authenticated admin dashboard (NextAuth,
+    Bcrypt) backed by Supabase PostgreSQL, enabling non-technical
+    content updates without redeploying the site
 \end{itemize}
-
-
-
 
 \end{document}
