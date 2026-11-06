@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1792627144.43801 "/Users/hugohu/Documents/hugohu.me/public/media/Resume.tex" "Resume.pdf" "Resume" 1792627145.2522 0
-  "/Users/hugohu/Documents/hugohu.me/public/media/Resume.tex" 1792627144.22353 8977 93a2c714f7d34234d9030bbfc22e20a9 ""
+["pdflatex"] 1793936173.70919 "/Users/hugohu/Documents/hugohu.me/public/media/Resume.tex" "Resume.pdf" "Resume" 1793936174.5712 0
+  "/Users/hugohu/Documents/hugohu.me/public/media/Resume.tex" 1793936173.15314 8971 f0fb8a727d1a9875c848484425941301 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/inter/a_6zlbe6.enc" 1700945067 3299 f5182ff935cc92b11f832b34c12bfd24 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/inter/a_djwlf6.enc" 1700945067 3045 797ebab4745a4e27ff5f94a7d22b3a54 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -118,8 +118,8 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1792005655 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1774209607 3636776 dc5fa9b6b1453b9d196cd42edf876004 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "Resume.aux" 1792627145.04555 2964 0877172ad0fe79d19409205b4a840bfd "pdflatex"
-  "Resume.tex" 1792627144.22353 8977 93a2c714f7d34234d9030bbfc22e20a9 ""
+  "Resume.aux" 1793936174.34674 2964 0877172ad0fe79d19409205b4a840bfd "pdflatex"
+  "Resume.tex" 1793936173.15314 8971 f0fb8a727d1a9875c848484425941301 ""
   (generated)
   "Resume.aux"
   "Resume.log"
