@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  5 NOV 2026 22:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  18 DEC 2026 15:51
 entering extended mode
  \write18 enabled.
  %&-line parsing enabled.
@@ -883,9 +883,9 @@ LaTeX Font Info:    Font shape `TS1/Inter-TLF/m/n' will be
 LaTeX Font Info:    Font shape `T1/Inter-TLF/m/it' will be
 (Font)              scaled to size 10.0pt on input line 99.
 LaTeX Font Info:    Font shape `T1/Inter-TLF/b/n' will be
-(Font)              scaled to size 10.0pt on input line 115.
+(Font)              scaled to size 10.0pt on input line 116.
 LaTeX Font Info:    Font shape `T1/Inter-TLF/medium/n' will be
-(Font)              scaled to size 12.0pt on input line 138.
+(Font)              scaled to size 12.0pt on input line 139.
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <12> on input line 211.
 LaTeX Font Info:    External font `cmex10' loaded for size
@@ -908,18 +908,18 @@ L3 programming layer <2026-01-19>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 16418 strings out of 467525
- 285113 string characters out of 5418982
- 685259 words of memory out of 5000000
+ 16417 strings out of 467525
+ 285096 string characters out of 5418982
+ 684259 words of memory out of 5000000
  45114 multiletter control sequences out of 15000+600000
  719170 words of font info for 73 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,11n,84p,508b,479s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/inter/Inter-Black.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/inter/Inter-Bold.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/inter/Inter-Italic.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/inter/Inter-Medium.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/inter/Inter-Regular.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/inter/Inter-Thin.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on Resume.pdf (1 page, 250740 bytes).
+Output written on Resume.pdf (1 page, 250562 bytes).
 PDF statistics:
- 82 PDF objects out of 1000 (max. 8388607)
- 63 compressed objects within 1 object stream
- 22 named destinations out of 1000 (max. 500000)
+ 81 PDF objects out of 1000 (max. 8388607)
+ 62 compressed objects within 1 object stream
+ 21 named destinations out of 1000 (max. 500000)
  1 words of extra memory for PDF output out of 10000 (max. 10000000)
 
