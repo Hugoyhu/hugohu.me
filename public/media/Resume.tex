@@ -1,235 +1,255 @@
 %-------------------------
-% Rover Resume - Fancy Template
-% Link: https://github.com/subidit/rover-resume
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
 %------------------------
 
-\documentclass[10pt]{article}
+\documentclass[letterpaper,11pt]{article}
 
-\usepackage[T1]{fontenc}
-\usepackage{inter} % https://tug.org/FontCatalogue/
-\renewcommand*\familydefault{\sfdefault}
-
-\usepackage{geometry}
-\geometry{
-  letterpaper,
-  top=.5in,
-  bottom=.5in,
-  left=.7in,
-  right=.7in,
-}
-
-\setcounter{secnumdepth}{0} % remove section numbering
-\pdfgentounicode=1 % make ATS friendly
-
-% \usepackage[dvipsnames, svgnames, x11names]{xcolor}
-\usepackage[dvipsnames]{xcolor} % xcolor.pdf Sec.4 Colors by Name
-\colorlet{icnclr}{black}
-% \colorlet [⟨type⟩]{⟨name⟩}[⟨num model⟩]{⟨color ⟩}
-% \definecolor[⟨type⟩]{⟨name⟩}{⟨model-list⟩}{⟨spec-list⟩}
-
-\usepackage{enumitem}
-\setlist[itemize]{
-  noitemsep,
-  left=0pt..1.5em
-}
-\setlist[description]{itemsep=0pt}
-\setlist[enumerate]{align=left}
-\setlist[itemize,2]{noitemsep, topsep=0pt, parsep=0pt, leftmargin=1.2em}
-
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
 \usepackage{titlesec}
-% \titlespacing{command}{left spacing}{before spacing}{after spacing}[right]
-\titlespacing{\section}{0pt}{*1.5}{*2.5}
-\titlespacing{\subsection}{0pt}{*-.2}{*.35}
-\titlespacing{\subsubsection}{0pt}{*-.8}{*0}
-% \titleformat{<command>}[<shape>]{<format>}{<label>}{<sec>}{<before-code>}[<after-code>]
-\titleformat{\section}{\color{black}\large\fontseries{black}\selectfont\uppercase}{}{}{\ruleafter}[\global\RemVStrue]
-\titleformat{\subsection}{\large\fontseries{bold}\selectfont}{}{}{\rvs}
-\titleformat{\subsubsection}{\large\fontseries{medium}\selectfont}{}{}{}
-
-\usepackage{xhfill}
-\newcommand\ruleafter[1]{#1~\xrfill[.5ex]{1pt}[gray]} % add rule
-% after title in .5 x-height
-
-\newif\ifRemVS % remove vspace between \section & \subsection
-\newcommand{\rvs}{
-  \ifRemVS
-  \vspace{-1.5ex}
-  \fi
-  \global\RemVSfalse
-}
-
-\usepackage{fontawesome5}
-
-\usepackage[bookmarks=false]{hyperref} % [imp!]
-\hypersetup{ % https://en.wikibooks.org/wiki/LaTeX/Hyperlinks
-  colorlinks=false,
-  urlcolor=Black,
-  pdftitle={Hugo Hu Resume},
-  pdfborder={0 0 0},
-}
-
-\usepackage[page]{totalcount}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
 \pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
 \renewcommand{\headrulewidth}{0pt}
-\fancyhf{}
-% \cfoot{\color{darkgray} Rover R\'esum\'e -- Page \thepage{} of \totalpages}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+\item\small{
+    {#1\vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}
+\item
+  \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \textit{\small#3} & \textit{\small #4} \\
+  \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+\item
+  \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+    \textit{\small#1} & \textit{\small #2} \\
+  \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+\item
+  \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+    \small#1 & #2 \\
+  \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{{\tiny\textbullet}}
+
+\newcommand{\resumeSubHeadingListStart}{
+\begin{itemize}[leftmargin=0.15in, label={}]}
+    \newcommand{\resumeSubHeadingListEnd}{
+\end{itemize}}
+\newcommand{\resumeItemListStart}{
+\begin{itemize}}
+    \newcommand{\resumeItemListEnd}{
+\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{document}
 
-%== HEADER ==%
+%----------HEADING----------
+% \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+%   \textbf{\href{http://sourabhbajaj.com/}{\Large Sourabh Bajaj}} &
+% Email : \href{mailto:sourabh@sourabhbajaj.com}{sourabh@sourabhbajaj.com}\\
+%   \href{http://sourabhbajaj.com/}{http://www.sourabhbajaj.com} &
+% Mobile : +1-123-456-7890 \\
+% \end{tabular*}
+
 \begin{center}
-  {\fontsize{18}{18}\selectfont\interthin HUGO \interheavy HU} \\ \bigskip
-  New York, NY \(|\)
-  % {\color{icnclr}\faEnvelope[regular]}
-  \href{mailto:hugo@hugohu.me}{hugo@hugohu.me} \(|\)
-  % {\color{icnclr}\faGithub}
-  \href{https://github.com/Hugoyhu}{github.com/hugoyhu} \(|\)
-  % {\color{icnclr}\faLinkedinIn}
-  \href{https://www.linkedin.com/in/hugoyhu}{linkedin.com/in/hugoyhu} \(|\)
-  % {\color{icnclr}\faPhone[regular]}
+  \textbf{\Huge \scshape Hugo Hu} \\ \vspace{1pt}
+  \small New York, NY \(|\)
+  \href{mailto:hugo@hugohu.me}{\underline{hugo@hugohu.me}} \(|\)
+  \href{https://github.com/Hugoyhu}{\underline{github.com/hugoyhu}} \(|\)
+  \href{https://www.linkedin.com/in/hugoyhu}{\underline{linkedin.com/in/hugoyhu}}
+  \(|\)
   (646) 477-8119
 \end{center}
 
+%-----------EDUCATION-----------
 \section{Education}
-%==============
-\subsection{Stony Brook University \hfill Stony Brook, NY}
-\begin{itemize}
-  \item B.S. Computer Science, Mathematics \hfill
-    \textit{Expected May 2030}
-  \item Honors College, Honors in Computer Science Program, Political
-    Science Minor \hfill GPA: \textit{4.0}
-\end{itemize}
-\subsection{Stuyvesant High School \hfill New York, NY}
-\begin{itemize}
-  \item Excellence in Mathematics Award, AIME Qualifier (3x), CEMC
-    Euclid/Fermat School Winner \hfill \textit{June 2026}
-    % \item Clubs: Stuyvesant Math Team, Mu Alpha Theta Mathematics
-    % Honor Society, Spectator / Indicator Photos
-  \item Relevant Coursework: Linear Algebra, AP Calculus BC,
-    Cybersecurity, AP Physics C \hfill GPA: \textit{97.64/100}
-\end{itemize}
+\resumeSubHeadingListStart
+\resumeSubheading
+{Stony Brook University}{Stony Brook, NY}
+{B.S. Computer Science, Applied Mathematics \& Statistics}{Expected May 2030}
+\resumeItemListStart
+\resumeItem{Honors College, Honors in Computer Science Program,
+Political Science Minor \hfill GPA: \textit{4.0}}
+\resumeItemListEnd
+\resumeSubheading
+{Stuyvesant High School}{New York, NY}
+{Advanced Regents Diploma / Seal of Biliteracy}{June 2026}
+\resumeItemListStart
+\resumeItem{Excellence in Mathematics Award, 3x AIME Qualifier, CEMC
+  Euclid/Fermat
+School Winner \hfill GPA: \textit{97.64/100}}
+% \resumeItem{Relevant Coursework: Linear Algebra, AP Calculus BC,
+% Cybersecurity, AP Physics C}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
 
+%-----------PROGRAMMING SKILLS-----------
 \section{Technical Skills}
-%===============================
-\vspace{-0.6\baselineskip}
-\paragraph{Languages:} Python, Java, C\#, C, SQL, MATLAB\\
-\vspace{-2.1\baselineskip}
-\paragraph{Tools:} Git, Docker, MongoDB, Supabase / PostgreSQL,
-KiCAD, LaTeX, HTML/CSS\\
-\vspace{-2.1\baselineskip}
-\paragraph{Frameworks:} Next.js, React.js, Express.js, Node.js\\
-\vspace{-2.1\baselineskip}
-\paragraph{AI/Development:} Agentic AI, LLM APIs, Tool Calling,
-Structured Outputs\\
-\vspace{-1\baselineskip}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \small{
+    \item{
+        \textbf{Languages}{: Python, Java, C\#, C, SQL, MATLAB} \\
+        \textbf{Tools}{: Git, Docker, MongoDB, Supabase / PostgreSQL,
+        KiCAD, LaTeX, HTML/CSS} \\
+        \textbf{Frameworks}{: Next.js, React.js, Express.js, Node.js} \\
+        \textbf{AI/Development}{: Agentic AI, LLM APIs, Tool Calling,
+        Structured Outputs}
+    }}
+\end{itemize}
 
-% \section{Awards \& Honors}
-% %===============================
-% \vspace{-0.6\baselineskip}
-% \begin{itemize}
-%     \item AIME Qualifier (3x)
-%     \item CEMC Euclid/Fermat School Winner (2025)
-%     \item Gold President's Volunteer Service Award
-% \end{itemize}
-
+%-----------EXPERIENCE-----------
 \section{Professional Experience}
-%===================
-\subsection{Stony Brook Campus Residences \hfill Stony Brook, NY}
-\subsubsection{IT Software Engineering Intern \hfill September 2026 - Present}
-\begin{itemize}
-  \item Replaced a monthly-breaking hard-coded livestream link with
-    a YouTube Data API integration
-  \item Built a Google Sheets API integration caching supply levels
-    across 17 computing centers and print stations
-  \item Improved server readouts and surfaced TV display status
-    in the rebuilt React.js frontend
-  \item Wrote MongoDB-backed REST routes with caching; worked in
-    Scrum sprints on Jira
-\end{itemize}
+\resumeSubHeadingListStart
 
-\subsection{Hack Club \hfill Shelburne, VT and Remote}
-\subsubsection{Hardware Engineering and Logistics Intern \hfill July
-2021 - March 2024}
-\begin{itemize}
-  \item Led design and fabrication of production PCBs for Blot (2D
-    CNC drawing machine) and Sprig (handheld gaming console),
-    overseeing process from prototype to fab; Sprig reached a 600+
-    unit production run
-  \item Published open-source reference designs adopted by the maker
-    community (NTAG NFC Tag, USB-C Hub)
-  \item Mentored dozens of high schoolers with design review and
-    expertise through first-time PCB design
-  \item Built a mailing address database using USPS Intelligent Mail
-    Barcode, enabling no-cost trackable postage
-  \item Reduced domestic shipping costs by up to 60\% and
-    international costs by up to 80\%
-\end{itemize}
-% \subsubsection{Logistics and Operations Intern \hfill July 2021 - August 2023}
-% \begin{itemize}
-%   \item Built a mailing address database using USPS Intelligent Mail
-%     Barcode, enabling no-cost trackable postage
-%     % \item Integrated Shippo API into a Slack shipping agent to
-%     % automate postage label purchase and generation
-%   \item Reduced domestic shipping costs by up to 60\% and
-%     international costs by up to 80\% %, including devising alternate
-%     % routing through regional trade disruptions%
-%     % \item Planned and managed on-the-ground logistics with
-%     % organizers and sourced affordable and high-quality merchandise
-%     % for in-person hackathons in San Francisco (approx.\ 150
-%     % attendees), Vermont, and New York
-% \end{itemize}
+\resumeSubheading
+{Stony Brook Campus Residences IT}{Stony Brook, NY}
+{Software Engineering Intern}{September 2026 -- December 2026}
+\resumeItemListStart
+\resumeItem{Proposed and built a YouTube Data API integration
+replacing a monthly-breaking hard-coded livestream link}
+\resumeItem{Built a Google Sheets API integration caching supply levels
+across 17 computing centers and print stations}
+\resumeItem{Improved at-a-glance data readouts and status in React.js
+frontend, improving technician workflows}
+\resumeItem{Wrote MongoDB-backed REST routes with caching; worked in
+Scrum sprints on Jira}
+\resumeItemListEnd
+
+\resumeSubheading
+{Hack Club}{Shelburne, VT}
+{Hardware Engineering and Logistics Intern}{July 2021 -- March 2024}
+\resumeItemListStart
+\resumeItem{Led design and fabrication of production PCBs for Blot (2D
+  CNC drawing machine) and Sprig (handheld gaming console),
+  overseeing process from prototype to fab; Sprig reached a 600+
+unit production run}
+\resumeItem{Published open-source reference designs adopted by the maker
+community (NTAG NFC Tag, USB-C Hub)}
+\resumeItem{Mentored dozens of high schoolers with design review and
+expertise through first-time PCB design}
+\resumeItem{Built a mailing address database using USPS Intelligent Mail
+Barcode, enabling no-cost trackable postage}
+\resumeItem{Reduced domestic shipping costs by up to 60\% and
+international costs by up to 80\%}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
 
 \section{Research Experience}
-%===================
-\subsection{Memorial Sloan Kettering Cancer Center \hfill New York, NY}
-\subsubsection{Medical Physics Student Intern \hfill May 2025 - November 2025}
-\begin{itemize}
-  \item Fine-tuned and validated a CNN-based deformable image
-    registration (DIR) model for aligning cone-beam CT scans to
-    planning CTs for lung cancer treatment monitoring, achieving
-    validation DICE score over 0.75
-  \item Prototyped a multi-head attention DIR architecture, reaching
-    parity with CNN and VoxelMorph baselines
-  \item Ran training and inference on HPC clusters, configured
-    CUDA environments for training compatibility
-  \item Wrote MATLAB and Python code to preprocess and validate
-    training datasets
-\end{itemize}
-% \subsubsection{Medical Physics Summer Intern \hfill July 2024 - August 2024}
-% \begin{itemize}
-%   \item Wrote C\#, Python preprocessing code for head/neck cancer
-%     segmentation training for treatment tracking
-%   \item Leveraged HPC clusters and IBM LSF (bsub) for job scheduling
-% \end{itemize}
+\resumeSubHeadingListStart
 
+\resumeSubheading
+{Memorial Sloan Kettering Cancer Center}{New York, NY}
+{Medical Physics Student Intern}{May 2025 -- November 2025}
+\resumeItemListStart
+\resumeItem{Fine-tuned and validated a CNN-based deformable image
+  registration (DIR) model for aligning cone-beam CT scans to
+  planning CTs for lung cancer treatment monitoring, achieving
+validation DICE score over 0.75}
+\resumeItem{Prototyped a multi-head attention DIR architecture, reaching
+parity with CNN and VoxelMorph baselines}
+\resumeItem{Ran training and inference on HPC clusters, configured
+CUDA environments for training compatibility}
+\resumeItem{Wrote MATLAB and Python code to preprocess and validate
+training datasets}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
 \section{Projects}
-%=================
+\resumeSubHeadingListStart
+\resumeProjectHeading
+{\textbf{Component Inventory Manager} \(|\) \emph{Next.js, Claude API,
+  Supabase} \(|\)
+\href{https://github.com/Hugoyhu/hugohu.me}{\underline{GitHub}}}{2026}
+\resumeItemListStart
+\resumeItem{Implemented a full-stack Next.js/Supabase system for
+  electronic components with inline editing, flexible part search,
+and thermal-printable QR-coded asset labels}
+\resumeItem{Built a Claude invoice import pipeline using structured
+outputs with human review before database writes}
+\resumeItem{Designed a tool-using chat agent for natural-language search
+and batch labeling, with cost-aware routing}
+\resumeItemListEnd
+\resumeProjectHeading
+{\textbf{Personal Photography Portfolio} \(|\) \emph{Next.js, NextAuth,
+  Cloudinary CDN} \(|\)
+\href{https://github.com/Hugoyhu/hugohu.me}{\underline{GitHub}}}{2026}
+\resumeItemListStart
+\resumeItem{Designed a performant Next.js photography site with
+  Cloudinary CDN delivery, EXIF extraction, and category-based
+  filtering, cutting image load times and simplifying browsing
+across collections}
+\resumeItem{Built a secure authenticated admin dashboard (NextAuth,
+  Bcrypt) backed by Supabase PostgreSQL, enabling non-technical
+content updates without redeploying the site}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
 
-\subsection{Component Inventory Manager {\normalfont \(|\) Next.js,
-  Claude API, Supabase} {\normalfont \(|\)
-\href{https://github.com/Hugoyhu/hugohu.me}{\textit{GitHub}}} \hfill 2026}
-\begin{itemize}
-  \item Implemented a full-stack Next.js/Supabase system for
-    electronic components with inline editing, flexible part search,
-    and thermal-printable QR-coded asset labels
-  \item Built a Claude invoice import pipeline using structured
-    outputs with human review before database writes
-  \item Designed a tool-using chat agent for natural-language search
-    and batch labeling, with cost-aware routing
-\end{itemize}
-
-\subsection{Personal Photography Portfolio {\normalfont \(|\) Next.js,
-  NextAuth, Cloudinary CDN} {\normalfont \(|\)
-\href{https://github.com/Hugoyhu/hugohu.me}{\textit{GitHub}}} \hfill 2026}
-\begin{itemize}
-  \item Designed a performant Next.js photography site with
-    Cloudinary CDN delivery, EXIF extraction, and category-based
-    filtering, cutting image load times and simplifying browsing
-    across collections
-  \item Built a secure authenticated admin dashboard (NextAuth,
-    Bcrypt) backed by Supabase PostgreSQL, enabling non-technical
-    content updates without redeploying the site
-\end{itemize}
-
+%-------------------------------------------
 \end{document}
